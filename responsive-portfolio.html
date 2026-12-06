@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Chandan | Web Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Chandan, a web developer building accessible, responsive websites. See selected projects and get in touch.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chandan | Web Developer Portfolio">
+  <meta property="og:description" content="Accessible, responsive websites. See selected projects and get in touch.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b4fd0'/%3E%3C/svg%3E">
+
+  <style>
+    /* ==========================================================
+       1. THEME TOKENS (CSS custom properties)
+       Light is the default; dark applies when the OS prefers it
+       (unless the user chose light) or when the user picks dark.
+       ========================================================== */
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --text: #0f1b2d;
+      --muted: #44536a;
+      --accent: #0b4fd0;
+      --accent-text: #ffffff;
+      --border: #8795a8;
+      --soft-border: #d3dbe6;
+      --error: #b00020;
+      --focus: #0f1b2d;
+      --focus-ring: #ffbf47;
+
+      --space-1: .5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2.5rem;
+      --radius: 10px;
+      --max-width: 70rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1420;
+        --surface: #172033;
+        --text: #e8edf5;
+        --muted: #b4c0d3;
+        --accent: #8fb4ff;
+        --accent-text: #0e1420;
+        --border: #8a99b0;
+        --soft-border: #2b3850;
+        --error: #ff9aa8;
+        --focus: #ffffff;
+        --focus-ring: #ffbf47;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1420;
+      --surface: #172033;
+      --text: #e8edf5;
+      --muted: #b4c0d3;
+      --accent: #8fb4ff;
+      --accent-text: #0e1420;
+      --border: #8a99b0;
+      --soft-border: #2b3850;
+      --error: #ff9aa8;
+      --focus: #ffffff;
+      --focus-ring: #ffbf47;
+    }
+
+    /* ==========================================================
+       2. BASE (mobile-first: these styles are for small screens)
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color .25s, color .25s;
+    }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
+    h1 { font-size: clamp(2rem, 6vw + .5rem, 3.5rem); letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.5rem, 3vw + .5rem, 2.25rem); }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 var(--space-2); max-width: 65ch; }
+    a { color: var(--accent); }
+    img, svg { max-width: 100%; height: auto; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--focus-ring);
+    }
+    .skip-link {
+      position: absolute; left: var(--space-2); top: -5rem; z-index: 20;
+      background: var(--accent); color: var(--accent-text);
+      padding: .6rem 1rem; border-radius: 6px;
+    }
+    .skip-link:focus { top: var(--space-2); }
+
+    /* ==========================================================
+       3. PAGE LAYOUT: CSS GRID (two-dimensional)
+       Named areas: header on top, main in the middle, footer below.
+       The footer is pushed to the bottom even on short pages.
+       ========================================================== */
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header"
+        "main"
+        "footer";
+      min-height: 100vh;
+    }
+    .site-header { grid-area: header; }
+    main        { grid-area: main; }
+    .site-footer { grid-area: footer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--space-2);
+    }
+
+    /* ==========================================================
+       4. HEADER: FLEXBOX (one-dimensional, component-level)
+       ========================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--soft-border);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1) var(--space-2);
+      padding-block: var(--space-1);
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: var(--space-1); }
+
+    .nav-list {
+      display: flex; flex-wrap: wrap; gap: .25rem var(--space-2);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .nav-list a {
+      display: inline-flex; align-items: center;
+      min-height: 44px; padding-inline: .25rem;
+      color: var(--text); text-decoration: none; font-weight: 600;
+    }
+    .nav-list a:hover { color: var(--accent); text-decoration: underline; }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: .5rem;
+      min-height: 44px; padding: 0 1rem;
+      font: inherit; font-weight: 600; cursor: pointer;
+      color: var(--text); background: var(--surface);
+      border: 2px solid var(--border); border-radius: 999px;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    /* ==========================================================
+       5. SECTIONS
+       ========================================================== */
+    .section { padding-block: var(--space-4); border-top: 1px solid var(--soft-border); }
+    .section:first-child { border-top: 0; }
+
+    /* Hero: stacked on mobile, two columns from tablet up (Grid) */
+    .hero { display: grid; gap: var(--space-3); align-items: center; }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--soft-border);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+    }
+    .hero-card dl { margin: 0; display: grid; gap: var(--space-1); }
+    .hero-card dt { font-weight: 700; }
+    .hero-card dd { margin: 0 0 var(--space-1); color: var(--muted); }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 1.5rem;
+      font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+      border: 2px solid var(--accent); border-radius: 8px;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-primary:hover { filter: brightness(.92); }
+    .btn-secondary { background: transparent; color: var(--accent); }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* Projects: auto-fitting card grid, 1 column on mobile */
+    .project-list {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: var(--space-3);
+      grid-template-columns: 1fr;
+    }
+    .card {
+      display: flex; flex-direction: column;       /* Flexbox inside each card */
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--soft-border);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+    }
+    .card p { flex: 1; }                           /* pushes the link to the card bottom */
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 var(--space-2); }
+    .tags li {
+      padding: .15rem .7rem; font-size: .875rem; font-weight: 600;
+      border: 1px solid var(--border); border-radius: 999px; color: var(--muted);
+    }
+
+    /* Skills */
+    .skill-list { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+    .skill-list li {
+      padding: .5rem 1rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--soft-border); border-radius: 8px;
+    }
+
+    /* ==========================================================
+       6. CONTACT FORM
+       ========================================================== */
+    .contact-layout { display: grid; gap: var(--space-3); }
+    .form-grid { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+    .field label { display: block; font-weight: 700; margin-bottom: .35rem; }
+    .req { color: var(--error); }
+    .field input, .field textarea {
+      width: 100%; padding: .75rem; font: inherit;
+      color: var(--text); background: var(--surface);
+      border: 2px solid var(--border); border-radius: 6px;
+    }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--error); }
+    .hint { font-size: .9rem; color: var(--muted); margin: .25rem 0 0; }
+    .error { font-size: .95rem; color: var(--error); margin: .35rem 0 0; min-height: 1.2em; }
+    #form-status { font-weight: 700; margin: var(--space-2) 0 0; }
+
+    /* ==========================================================
+       7. FOOTER (Flexbox)
+       ========================================================== */
+    .site-footer { border-top: 1px solid var(--soft-border); padding-block: var(--space-3); color: var(--muted); }
+    .footer-inner { display: flex; flex-direction: column; gap: var(--space-1); }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* ==========================================================
+       8. MOBILE-FIRST BREAKPOINTS (only min-width, never max-width)
+       ========================================================== */
+
+    /* Small tablets, 600px and up */
+    @media (min-width: 37.5em) {
+      .container { padding-inline: var(--space-3); }
+      .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field-wide { grid-column: 1 / -1; }
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+    /* Tablets and small laptops, 900px and up */
+    @media (min-width: 56.25em) {
+      .section { padding-block: 4rem; }
+      .hero { grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+      .contact-layout { grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }
+      .header-inner { flex-wrap: nowrap; }
+    }
+
+    /* Desktops, 1200px and up */
+    @media (min-width: 75em) {
+      .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#top" aria-label="Chandan, back to top">Chandan</a>
+        <div class="header-actions">
+          <nav aria-label="Main navigation">
+            <ul class="nav-list">
+              <li><a href="#about">About</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+            <span id="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="container" id="top">
+
+        <section class="section hero" id="about" aria-labelledby="hero-heading">
+          <div>
+            <h1 id="hero-heading">Hi, I’m Chandan. I build responsive, accessible websites.</h1>
+            <p>I’m a web developer intern focused on clean HTML, modern CSS and interfaces that work on every screen size.</p>
+            <div class="button-row">
+              <a class="btn btn-primary" href="#projects">See my projects</a>
+              <a class="btn btn-secondary" href="#contact">Contact me</a>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Quick facts">
+            <dl>
+              <dt>Role</dt>
+              <dd>Web developer intern</dd>
+              <dt>Focus</dt>
+              <dd>Accessibility and responsive design</dd>
+              <dt>Location</dt>
+              <dd>Delhi, India</dd>
+            </dl>
+          </aside>
+        </section>
+
+        <section class="section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <ul class="skill-list">
+            <li>HTML5</li>
+            <li>CSS Grid</li>
+            <li>Flexbox</li>
+            <li>JavaScript</li>
+            <li>Accessibility</li>
+            <li>Git</li>
+          </ul>
+        </section>
+
+        <section class="section" id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Selected projects</h2>
+          <ul class="project-list">
+            <li>
+              <article class="card" aria-labelledby="p1">
+                <h3 id="p1">Project one</h3>
+                <ul class="tags" aria-label="Technologies used"><li>HTML</li><li>CSS</li></ul>
+                <p>A short description of what this project does and the problem it solves.</p>
+                <a href="#projects" aria-label="View details for Project one">View details</a>
+              </article>
+            </li>
+            <li>
+              <article class="card" aria-labelledby="p2">
+                <h3 id="p2">Project two</h3>
+                <ul class="tags" aria-label="Technologies used"><li>JavaScript</li><li>API</li></ul>
+                <p>A short description of what this project does and the problem it solves.</p>
+                <a href="#projects" aria-label="View details for Project two">View details</a>
+              </article>
+            </li>
+            <li>
+              <article class="card" aria-labelledby="p3">
+                <h3 id="p3">Project three</h3>
+                <ul class="tags" aria-label="Technologies used"><li>React</li><li>Grid</li></ul>
+                <p>A short description of what this project does and the problem it solves.</p>
+                <a href="#projects" aria-label="View details for Project three">View details</a>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-heading">
+          <div class="contact-layout">
+            <div>
+              <h2 id="contact-heading">Contact me</h2>
+              <p>Have a project or an opportunity in mind? Send a message and I’ll reply soon.</p>
+              <p class="hint" id="required-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+            </div>
+
+            <form id="contact-form" action="#" method="post" novalidate aria-describedby="required-note">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                  <p class="error" id="name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+                  <p class="hint" id="email-hint">Example: name@example.com</p>
+                  <p class="error" id="email-error"></p>
+                </div>
+                <div class="field field-wide">
+                  <label for="phone">Phone number (optional)</label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel">
+                </div>
+                <div class="field field-wide">
+                  <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+                  <p class="error" id="message-error"></p>
+                </div>
+              </div>
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary">Send message</button>
+              </div>
+              <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Chandan. All rights reserved.</p>
+        <nav aria-label="Social links">
+          <ul class="footer-links">
+            <li><a href="https://github.com/your-username" rel="noopener">GitHub profile</a></li>
+            <li><a href="https://www.linkedin.com/in/your-username" rel="noopener">LinkedIn profile</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ---- Theme toggle: respects OS setting, remembers the user's choice ----
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-label');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function current() {
+        return root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+      }
+      function render() {
+        var dark = current() === 'dark';
+        btn.setAttribute('aria-pressed', String(dark));
+        label.textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: fall back to OS setting */ }
+
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        render();
+      });
+      media.addEventListener('change', render);
+      render();
+    })();
+
+    // ---- Accessible form validation ----
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      var messages = {
+        name: 'Enter your full name.',
+        email: 'Enter a valid email address, for example name@example.com.',
+        message: 'Enter a message.'
+      };
+      function validate(field) {
+        var err = document.getElementById(field.id + '-error');
+        var ok = field.checkValidity();
+        field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (err) err.textContent = ok ? '' : messages[field.id];
+        return ok;
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        var firstBad = null;
+        form.querySelectorAll('[required]').forEach(function (f) {
+          if (!validate(f) && !firstBad) firstBad = f;
+        });
+        if (firstBad) {
+          firstBad.focus();
+          status.textContent = 'Please fix the errors above and try again.';
+          return;
+        }
+        status.textContent = 'Thank you. Your message has been sent.';
+        form.reset();
+      });
+      form.querySelectorAll('[required]').forEach(function (f) {
+        f.addEventListener('blur', function () { validate(f); });
+      });
+    })();
+  </script>
+</body>
+</html>
